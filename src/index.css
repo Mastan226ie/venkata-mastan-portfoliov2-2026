@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ======================= CSS VARIABLES ======================= */
+:root {
+  --amber:       #f97316;
+  --amber-dim:   rgba(249, 115, 22, 0.12);
+  --amber-soft:  rgba(249, 115, 22, 0.06);
+
+  --emerald:     #10b981;
+  --indigo:      #6366f1;
+
+  --dark:        #0a0a0a;
+  --dark-2:      #111111;
+  --dark-3:      #1a1a1a;
+  --card-bg:     #111111;
+
+  --border:      #222222;
+  --border-subtle: #1a1a1a;
+}
+
+/* ======================= BASE ======================= */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: #a1a1aa;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #fafafa;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ======================= CUSTOM SCROLLBAR ======================= */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* ======================= SELECTION ======================= */
+::selection { background: rgba(249, 115, 22, 0.2); color: #fff; }
+
+/* ======================= SECTION LABEL ======================= */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+
+/* ======================= CARD PANEL ======================= */
+.glass-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.glass-panel-hover {
+  transition: border-color 0.2s ease;
+}
+.glass-panel-hover:hover {
+  border-color: #333;
+}
+
+/* ======================= ACCENT TEXT ======================= */
+.glow-text {
+  color: var(--amber);
+}
+
+.gradient-text {
+  color: var(--amber);
+}
+
+/* ======================= BUTTONS ======================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  color: #000;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #a1a1aa;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  border-color: #444;
+  color: #fafafa;
+  transform: translateY(-1px);
+}
+
+/* ======================= NAVBAR ======================= */
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #71717a;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  padding: 4px 0;
+}
+.nav-link:hover,
+.nav-link.active { color: #fafafa; }
+
+/* ======================= MONO FONT ======================= */
+.font-mono-custom { font-family: 'JetBrains Mono', monospace; }
+
+/* ======================= ANIMATIONS ======================= */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.animate-fade-up { animation: fade-up 0.5s ease-out forwards; }
+
+/* ======================= TYPEWRITER CURSOR ======================= */
+.typing-cursor::after {
+  content: '|';
+  color: var(--amber);
+  animation: blink-cursor 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* ======================= SCROLL REVEAL ======================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======================= SCROLL TO TOP ======================= */
+.stt {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  background: #1a1a1a;
+  color: #a1a1aa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+.stt.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.stt:hover { border-color: #444; color: #fafafa; transform: translateY(-2px); }
+
+/* ======================= SKILL BADGE ======================= */
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  color: #71717a;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: default;
+}
+.skill-badge:hover {
+  border-color: #333;
+  color: #a1a1aa;
+}
+
+/* ======================= PROJECT CARD ======================= */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: #2a2a2a;
+}
+
+/* ======================= TECH TAG ======================= */
+.tech-tag {
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  background: #1a1a1a;
+  color: #71717a;
+  border: 1px solid var(--border);
+  letter-spacing: 0.03em;
+}
+
+/* ======================= SERVICE CARD ======================= */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.service-card:hover {
+  border-color: #2a2a2a;
+  transform: translateY(-3px);
+}
+
+/* ======================= STATS ======================= */
+.stat-number {
+  font-weight: 700;
+  color: #fafafa;
+}
+
+/* ======================= CONTACT FORM ======================= */
+.form-input {
+  width: 100%;
+  background: #111;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 14px;
+  color: #e4e4e7;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+}
+.form-input:focus {
+  border-color: #444;
+}
+.form-input::placeholder { color: #3f3f46; }
+
+/* ======================= MOBILE MENU ======================= */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 10, 10, 0.98);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* ======================= TIMELINE ======================= */
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ======================= RESPONSIVE ======================= */
+@media (max-width: 768px) {
+  body { font-size: 0.95rem; }
+}
