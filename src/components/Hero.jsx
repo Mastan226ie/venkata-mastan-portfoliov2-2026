@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 /* ─── Roles for typewriter ─── */
@@ -20,10 +20,10 @@ const TypeWriter = ({ roles }) => {
   useEffect(() => {
     const current = roles[roleIndex];
     const delay = deleting
-      ? 40
+      ? 38
       : displayed.length === current.length
-      ? 2000
-      : 80;
+      ? 1800
+      : 75;
 
     const t = setTimeout(() => {
       if (!deleting && displayed.length < current.length) {
@@ -42,50 +42,50 @@ const TypeWriter = ({ roles }) => {
 
   return (
     <span className="typing-cursor font-mono-custom" style={{ color: 'var(--amber)' }}>
-      {displayed}
+      {displayed || '\u00A0'}
     </span>
   );
 };
 
-/* ─── Avatar — clean circle, no spinning rings ─── */
+/* ─── Avatar ─── */
 const Avatar = () => (
   <motion.div
-    animate={{ y: [0, -8, 0] }}
-    transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+    animate={{ y: [0, -6, 0] }}
+    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
     style={{
       position: 'relative',
-      width: 'clamp(200px, 28vw, 300px)',
-      height: 'clamp(200px, 28vw, 300px)',
+      width: 'clamp(180px, 24vw, 260px)',
+      height: 'clamp(180px, 24vw, 260px)',
       flexShrink: 0,
     }}
   >
-    {/* Simple amber circle border */}
+    {/* Outer ring */}
     <div style={{
       position: 'absolute',
       inset: 0,
       borderRadius: '50%',
-      border: '1px solid rgba(249,115,22,0.25)',
+      border: '1px solid rgba(249,115,22,0.2)',
     }} />
 
-    {/* Avatar frame */}
+    {/* Inner frame */}
     <div style={{
       position: 'absolute',
-      inset: '5%',
+      inset: '6px',
       borderRadius: '50%',
       overflow: 'hidden',
-      background: '#111',
-      border: '1px solid #1e1e1e',
+      background: '#141414',
+      border: '1px solid #252525',
     }}>
       <img
         src="/avatar-anime.png"
-        alt="Venkata Mastan Mudigonda"
+        alt="Venkata Mastan"
         style={{
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: 'center 15%',
-          transform: 'scale(1.35)',
-          transformOrigin: 'center 30%',
+          objectPosition: 'center 10%',
+          transform: 'scale(1.3)',
+          transformOrigin: 'center 25%',
         }}
         onError={(e) => { e.target.style.display = 'none'; }}
       />
@@ -98,42 +98,50 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ background: 'var(--dark)' }}
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        background: 'var(--dark)',
+        paddingTop: '80px',
+        paddingBottom: '48px',
+      }}
     >
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12 pt-24 pb-16 w-full">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+      <div className="max-w-6xl mx-auto px-6 lg:px-12 w-full">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-16">
 
           {/* ── LEFT: Text Content ── */}
           <motion.div
-            className="flex-1 max-w-xl w-full text-center lg:text-left"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="flex-1 max-w-lg w-full text-center lg:text-left"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
           >
             {/* Available badge */}
-            <div className="flex items-center justify-center lg:justify-start gap-2 mb-6">
-              <div className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--emerald)' }} />
-              <span className="font-mono-custom text-xs tracking-widest uppercase" style={{ color: '#52525b' }}>
+            <div className="flex items-center justify-center lg:justify-start gap-2 mb-5">
+              <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--emerald)' }} />
+              <span className="font-mono-custom text-xs tracking-widest uppercase" style={{ color: '#4a4a4a' }}>
                 Available for opportunities
               </span>
             </div>
 
             {/* Name */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4">
-              <span style={{ color: '#71717a' }}>Hi, I'm</span>
+            <h1 className="font-bold leading-tight mb-3" style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)' }}>
+              <span style={{ color: '#555' }}>Hi, I'm</span>
               <br />
-              <span style={{ color: '#fafafa' }}>Venkata Mastan</span>
+              <span style={{ color: '#f4f4f5' }}>Venkata Mastan</span>
             </h1>
 
-            {/* Role typewriter */}
-            <div className="text-lg md:text-xl mb-6 h-7">
-              <TypeWriter roles={ROLES} />
+            {/* Role typewriter — fixed height to prevent layout shift */}
+            <div style={{ height: '28px', marginBottom: '20px' }}>
+              <span className="text-base md:text-lg">
+                <TypeWriter roles={ROLES} />
+              </span>
             </div>
 
             {/* Bio */}
-            <p className="text-sm md:text-base leading-relaxed mb-8" style={{ color: '#52525b' }}>
-              B.Tech CSE student at Andhra University College of Engineering, Visakhapatnam.
+            <p className="text-sm md:text-[0.95rem] leading-relaxed mb-8" style={{ color: '#565656', maxWidth: '420px', margin: '0 auto 32px' }}>
+              B.Tech CSE student at Andhra University College of Engineering.
               Building scalable APIs, data pipelines, and ML systems.
             </p>
 
@@ -148,7 +156,7 @@ const Hero = () => {
                 }}
               >
                 View Projects
-                <ChevronRight size={15} />
+                <ArrowRight size={14} />
               </a>
               <a
                 href="https://github.com/Mastan226ie"
@@ -156,21 +164,21 @@ const Hero = () => {
                 rel="noopener noreferrer"
                 className="btn-secondary"
               >
-                <FaGithub size={15} />
+                <FaGithub size={14} />
                 GitHub
               </a>
             </div>
 
-            {/* Quick stats */}
-            <div className="flex gap-8 justify-center lg:justify-start">
+            {/* Stats */}
+            <div className="flex gap-8 justify-center lg:justify-start" style={{ paddingTop: '24px', borderTop: '1px solid #1c1c1c' }}>
               {[
-                { value: '6+', label: 'Projects' },
-                { value: '2',  label: 'Internships' },
-                { value: '5+', label: 'Tech Stacks' },
+                { value: '6+',  label: 'Projects' },
+                { value: '2',   label: 'Internships' },
+                { value: '5+',  label: 'Tech Stacks' },
               ].map((stat) => (
-                <div key={stat.label} className="text-center lg:text-left">
+                <div key={stat.label}>
                   <div className="stat-number text-xl font-bold">{stat.value}</div>
-                  <div className="text-xs mt-0.5" style={{ color: '#3f3f46' }}>{stat.label}</div>
+                  <div className="text-xs mt-0.5" style={{ color: '#3a3a3a' }}>{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -179,28 +187,13 @@ const Hero = () => {
           {/* ── RIGHT: Avatar ── */}
           <motion.div
             className="flex-shrink-0 flex justify-center"
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.15 }}
           >
             <Avatar />
           </motion.div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-        >
-          <motion.div
-            className="w-px h-8"
-            style={{ background: 'linear-gradient(to bottom, #333, transparent)' }}
-            animate={{ scaleY: [0, 1, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-        </motion.div>
       </div>
     </section>
   );

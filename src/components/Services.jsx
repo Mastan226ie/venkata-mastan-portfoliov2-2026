@@ -6,7 +6,7 @@ const services = [
     icon: ServerCog,
     title: 'Backend Engineering',
     description:
-      'Building server-side systems using Python, FastAPI, and Flask. REST API design, authentication, rate limiting, and deployment-ready backends.',
+      'Building server-side systems with Python, FastAPI, and Flask. REST API design, authentication, rate limiting, and deployment-ready backends.',
     tags: ['FastAPI', 'Flask', 'REST APIs', 'JWT Auth'],
   },
   {
@@ -27,61 +27,64 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="py-24" style={{ borderTop: '1px solid #1a1a1a' }}>
+    <section id="services" style={{ padding: '80px 0', borderTop: '1px solid #1c1c1c' }}>
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
 
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-12"
+          transition={{ duration: 0.45 }}
+          style={{ marginBottom: '40px' }}
         >
-          <div className="section-label mb-2">Capabilities</div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">What I Build</h2>
-          <p className="text-sm" style={{ color: '#52525b' }}>
+          <div className="section-label" style={{ marginBottom: '8px' }}>Capabilities</div>
+          <h2 style={{ fontSize: '2rem', fontWeight: 700, color: '#f4f4f5', marginBottom: '8px' }}>What I Build</h2>
+          <p style={{ fontSize: '0.875rem', color: '#4a4a4a' }}>
             Core areas I work in — from APIs to data pipelines.
           </p>
         </motion.div>
 
-        {/* Services Grid */}
+        {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="glass-panel service-card p-6 flex flex-col"
+                transition={{ duration: 0.4, delay: index * 0.09 }}
+                className="glass-panel service-card"
+                style={{ padding: '22px', display: 'flex', flexDirection: 'column' }}
               >
                 {/* Icon */}
-                <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
-                  style={{
-                    background: '#1a1a1a',
-                    border: '1px solid #222',
-                    color: 'var(--amber)',
-                  }}
-                >
-                  <Icon size={20} />
+                <div style={{
+                  width: '38px', height: '38px',
+                  borderRadius: '8px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  background: '#1a1a1a',
+                  border: '1px solid #252525',
+                  color: 'var(--amber)',
+                  marginBottom: '16px',
+                  flexShrink: 0,
+                }}>
+                  <Icon size={18} />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-base font-semibold mb-2" style={{ color: '#e4e4e7' }}>
+                <h3 style={{ fontSize: '0.925rem', fontWeight: 600, color: '#e4e4e7', marginBottom: '8px' }}>
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm leading-relaxed mb-4 flex-grow" style={{ color: '#52525b' }}>
+                <p style={{ fontSize: '0.825rem', lineHeight: 1.65, color: '#5a5a5a', marginBottom: '16px', flexGrow: 1 }}>
                   {service.description}
                 </p>
 
                 {/* Tags */}
-                <div className="flex flex-wrap gap-1.5">
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
                   {service.tags.map((tag, i) => (
                     <span key={i} className="tech-tag">{tag}</span>
                   ))}

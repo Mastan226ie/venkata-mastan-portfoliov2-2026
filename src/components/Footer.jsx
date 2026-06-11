@@ -21,36 +21,53 @@ export default function Footer() {
   };
 
   return (
-    <footer
-      className="py-10"
-      style={{ borderTop: '1px solid #1a1a1a' }}
-    >
+    <footer style={{ borderTop: '1px solid #2a2a2a', background: '#111', padding: '32px 0 24px' }}>
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+
+        {/* Top row */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '20px',
+          marginBottom: '24px',
+        }}>
 
           {/* Brand */}
-          <span className="font-semibold text-sm" style={{ color: '#3f3f46' }}>
-            mastan<span style={{ color: 'var(--amber)' }}>.</span>
-          </span>
+          <button onClick={() => scrollTo('home')} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
+            <span style={{ fontSize: '1.15rem', fontWeight: 700, letterSpacing: '-0.02em', color: '#d4d4d8' }}>
+              mastan<span style={{ color: 'var(--amber)' }}>.</span>
+            </span>
+          </button>
 
-          {/* Nav */}
-          <nav className="flex gap-5">
+          {/* Nav links */}
+          <nav style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {NAV.map(({ label, id }) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
-                className="text-xs transition-colors"
-                style={{ color: '#3f3f46', background: 'none', border: 'none' }}
-                onMouseEnter={e => e.target.style.color = '#71717a'}
-                onMouseLeave={e => e.target.style.color = '#3f3f46'}
+                style={{
+                  fontSize: '0.8rem',
+                  color: '#6b6b6b',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'color 0.15s ease',
+                  padding: '4px 10px',
+                  borderRadius: '4px',
+                  letterSpacing: '0.01em',
+                }}
+                onMouseEnter={e => { e.target.style.color = '#d4d4d8'; e.target.style.background = '#1c1c1c'; }}
+                onMouseLeave={e => { e.target.style.color = '#6b6b6b'; e.target.style.background = 'none'; }}
               >
                 {label}
               </button>
             ))}
           </nav>
 
-          {/* Socials */}
-          <div className="flex items-center gap-3">
+          {/* Social icons */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             {SOCIALS.map(({ Icon, href, label }) => (
               <a
                 key={label}
@@ -58,24 +75,36 @@ export default function Footer() {
                 target={label !== 'Email' ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 aria-label={label}
-                style={{ color: '#3f3f46' }}
-                onMouseEnter={e => e.currentTarget.style.color = '#71717a'}
-                onMouseLeave={e => e.currentTarget.style.color = '#3f3f46'}
+                title={label}
+                style={{
+                  color: '#5a5a5a',
+                  transition: 'color 0.15s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+                onMouseEnter={e => e.currentTarget.style.color = '#d4d4d8'}
+                onMouseLeave={e => e.currentTarget.style.color = '#5a5a5a'}
               >
-                <Icon size={15} />
+                <Icon size={16} />
               </a>
             ))}
           </div>
         </div>
 
-        <div className="mt-6 pt-4 flex items-center justify-between" style={{ borderTop: '1px solid #1a1a1a' }}>
-          <p className="text-xs" style={{ color: '#2a2a2a' }}>
-            © {new Date().getFullYear()} Venkata Mastan Mudigonda
+        {/* Divider */}
+        <div style={{ borderTop: '1px solid #1e1e1e', paddingTop: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <p style={{ fontSize: '0.73rem', color: '#404040', margin: 0 }}>
+            © {new Date().getFullYear()} Venkata Mastan Mudigonda. All rights reserved.
           </p>
-          <p className="text-xs font-mono-custom" style={{ color: '#2a2a2a' }}>
-            React + Vite
+
+          <p style={{ fontSize: '0.73rem', color: '#404040', margin: 0, display: 'flex', alignItems: 'center', gap: '4px' }}>
+            Made with&nbsp;
+            <span style={{ fontSize: '0.85rem' }}>❤️</span>
+            &nbsp;and&nbsp;
+            <span style={{ fontSize: '0.85rem' }}>☕</span>
           </p>
         </div>
+
       </div>
     </footer>
   );
