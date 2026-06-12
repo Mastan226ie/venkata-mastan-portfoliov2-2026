@@ -230,11 +230,10 @@ const Hero = () => {
               transition={{ delay: 0.3, duration: 0.7 }}
               className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.05] mb-4"
             >
-              <span style={{ color: '#a1a1aa' }}>Hi, I'm</span>
+              <span style={{ color: '#f8fafc' }}>Hi, I'm </span>
+              <span className="gradient-text">Venkata Mastan</span>
               <br />
-              <span className="gradient-text font-orbitron">Venkata</span>
-              <br />
-              <span className="text-white font-orbitron">Mastan</span>
+              <span style={{ color: '#71717a' }}>Mudigonda</span>
             </motion.h1>
 
             {/* Role typewriter */}
@@ -300,7 +299,7 @@ const Hero = () => {
               {[
                 { value: '6+', label: 'Projects Built' },
                 { value: '2+', label: 'Internships'    },
-                { value: '5+', label: 'Tech Stacks'    },
+                { value: '10+', label: 'Tech Stacks'    },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <div className="stat-number text-2xl font-bold">{stat.value}</div>

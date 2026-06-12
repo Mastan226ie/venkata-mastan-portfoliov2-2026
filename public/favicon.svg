@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#141414"/>
-      <stop offset="100%" stop-color="#0d0d0d"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
     </linearGradient>
   </defs>
 
@@ -12,16 +12,17 @@
   <!-- Subtle border -->
   <rect width="32" height="32" rx="7" ry="7" fill="none" stroke="#2a2a2a" stroke-width="0.8"/>
 
-  <!-- Bold "m" glyph — hand-drawn paths for a clean minimal look -->
-  <!-- Left leg -->
-  <rect x="5" y="10" width="3" height="14" rx="1.5" fill="#e4e4e7"/>
-  <!-- Left arch hump -->
-  <path d="M8 13 Q9.5 10 12 13 L12 24 L9 24 L9 15 Q8.5 13.5 8 13Z" fill="#e4e4e7"/>
-  <!-- Right arch hump -->
-  <path d="M12 13 Q13.5 10 16 13 L16 24 L13 24 L13 15 Q12.5 13.5 12 13Z" fill="#e4e4e7"/>
-  <!-- Right leg -->
-  <rect x="16" y="10" width="3" height="14" rx="1.5" fill="#e4e4e7"/>
+  <!-- Lowercase "m" text, centered -->
+  <text
+    x="9"
+    y="23"
+    font-family="'Georgia', 'Times New Roman', serif"
+    font-size="19"
+    font-weight="700"
+    fill="#f8fafc"
+    letter-spacing="-1"
+  >m</text>
 
-  <!-- Amber dot — the "mastan." signature period -->
-  <circle cx="23.5" cy="22" r="2.5" fill="#f97316"/>
+  <!-- Amber dot -->
+  <circle cx="26" cy="22" r="2.5" fill="#f97316"/>
 </svg>

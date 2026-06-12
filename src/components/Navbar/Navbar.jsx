@@ -3,17 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
 const navItems = [
-  { label: 'Home',     href: '#home'     },
-  { label: 'About',    href: '#about'    },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Services', href: '#services' },
-  { label: 'Contact',  href: '#contact'  },
+  { label: 'Contact', href: '#contact' },
 ];
 
 const Navbar = () => {
-  const [scrolled, setScrolled]         = useState(false);
-  const [active, setActive]             = useState('home');
-  const [mobileOpen, setMobileOpen]     = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -56,11 +56,10 @@ const Navbar = () => {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          scrolled
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled
             ? 'py-3 glass-panel rounded-none border-t-0 border-l-0 border-r-0 border-b'
             : 'py-5 bg-transparent'
-        }`}
+          }`}
         style={scrolled ? { borderBottomColor: 'rgba(249,115,22,0.1)' } : {}}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
