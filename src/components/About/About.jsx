@@ -58,12 +58,6 @@ const fadeUp = {
 const About = () => {
   return (
     <section id="about" className="py-28 relative overflow-hidden">
-      {/* bg accent */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none"
-        style={{ background: 'rgba(99,102,241,0.05)' }} />
-      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full blur-[120px] pointer-events-none"
-        style={{ background: 'rgba(249,115,22,0.05)' }} />
-
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
         {/* Section Header */}
@@ -76,7 +70,7 @@ const About = () => {
         >
           <div className="section-label justify-center mb-3">About Me</div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Who <span className="glow-text">I Am</span>
+            Who <span style={{ color: 'var(--accent)' }}>I Am</span>
           </h2>
           <p className="max-w-xl mx-auto" style={{ color: '#71717a' }}>
             A passionate builder at the intersection of backend engineering, data science, and AI.
@@ -92,9 +86,16 @@ const About = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="glass-panel p-8 md:p-10 glass-panel-hover"
+            className="p-8 md:p-10 rounded-2xl glass-panel-hover"
+            style={{
+              background: 'var(--card-bg)',
+              border: '1px solid var(--border)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+            }}
           >
-            <h3 className="font-orbitron text-lg mb-6 tracking-wide" style={{ color: 'var(--amber)' }}>
+            <h3 className="text-lg mb-6 tracking-wide font-bold" style={{ color: 'var(--accent)' }}>
               // My Story
             </h3>
             <p className="leading-relaxed mb-5" style={{ color: '#a1a1aa' }}>
@@ -119,12 +120,12 @@ const About = () => {
               {/* B.Tech */}
               <div className="flex items-start gap-4 p-4 rounded-xl"
                 style={{
-                  background: 'rgba(249,115,22,0.04)',
-                  border: '1px solid rgba(249,115,22,0.12)',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                  border: '1px solid var(--border)',
                 }}
               >
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(249,115,22,0.12)', color: 'var(--amber)' }}
+                  style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
                 >
                   <Layers size={18} />
                 </div>
@@ -135,9 +136,9 @@ const About = () => {
                     </div>
                     <span className="font-mono-custom text-[10px] px-1.5 py-0.5 rounded"
                       style={{
-                        color: 'var(--amber)',
-                        background: 'rgba(249,115,22,0.08)',
-                        border: '1px solid rgba(249,115,22,0.2)',
+                        color: 'var(--accent)',
+                        background: 'var(--accent-soft)',
+                        border: '1px solid var(--accent-dim)',
                       }}
                     >
                       2024 – Present
@@ -152,12 +153,12 @@ const About = () => {
               {/* Diploma */}
               <div className="flex items-start gap-4 p-4 rounded-xl"
                 style={{
-                  background: 'rgba(16,185,129,0.02)',
-                  border: '1px solid rgba(16,185,129,0.1)',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                  border: '1px solid var(--border)',
                 }}
               >
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(16,185,129,0.08)', color: 'var(--emerald)' }}
+                  style={{ background: 'var(--violet-dim)', color: 'var(--violet)' }}
                 >
                   <Layers size={18} />
                 </div>
@@ -168,9 +169,9 @@ const About = () => {
                     </div>
                     <span className="font-mono-custom text-[10px] px-1.5 py-0.5 rounded"
                       style={{
-                        color: 'var(--emerald)',
-                        background: 'rgba(16,185,129,0.06)',
-                        border: '1px solid rgba(16,185,129,0.15)',
+                        color: 'var(--violet)',
+                        background: 'var(--violet-soft)',
+                        border: '1px solid var(--violet-dim)',
                       }}
                     >
                       2021 – 2024
@@ -180,8 +181,8 @@ const About = () => {
                     <span>AANM &amp; VVRSR Polytechnic</span>
                     <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-bold"
                       style={{
-                        color: '#10b981',
-                        background: 'rgba(16,185,129,0.15)',
+                        color: 'var(--violet)',
+                        background: 'var(--violet-dim)',
                       }}
                     >
                       🏆 96%
@@ -200,12 +201,12 @@ const About = () => {
             viewport={{ once: true }}
             custom={0.2}
           >
-            <h3 className="font-orbitron text-lg mb-6 tracking-wide" style={{ color: 'var(--amber)' }}>
+            <h3 className="text-lg mb-6 tracking-wide font-bold" style={{ color: 'var(--accent)' }}>
               // Experience
             </h3>
             <div className="flex flex-col gap-0 relative">
               <div className="absolute left-[5px] top-3 bottom-3 w-px"
-                style={{ background: 'linear-gradient(to bottom, var(--amber), var(--emerald), transparent)' }}
+                style={{ background: 'linear-gradient(to bottom, var(--accent), var(--violet), transparent)' }}
               />
               {experience.map((exp, i) => (
                 <motion.div
@@ -218,17 +219,23 @@ const About = () => {
                 >
                   <div
                     className="timeline-dot absolute left-0 top-1"
-                    style={{ background: exp.color, boxShadow: `0 0 12px ${exp.color}` }}
+                    style={{ background: exp.color, boxShadow: `0 0 12px var(--accent-dim)` }}
                   />
-                  <div className="glass-panel glass-panel-hover p-6">
+                  <div className="p-6 rounded-2xl glass-panel-hover" style={{ 
+                    background: 'var(--card-bg)', 
+                    border: '1px solid var(--border)',
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                  }}>
                     <div className="flex justify-between items-start mb-2 flex-wrap gap-2">
                       <h4 className="font-bold" style={{ color: '#fafafa' }}>{exp.role}</h4>
                       <span
                         className="font-mono-custom text-xs px-2 py-0.5 rounded"
                         style={{
-                          color: 'var(--amber)',
-                          background: 'rgba(249,115,22,0.08)',
-                          border: '1px solid rgba(249,115,22,0.2)',
+                          color: 'var(--accent)',
+                          background: 'var(--accent-soft)',
+                          border: '1px solid var(--accent-dim)',
                         }}
                       >
                         {exp.period}

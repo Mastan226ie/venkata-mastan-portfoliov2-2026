@@ -9,8 +9,7 @@ const services = [
     description:
       'Designing robust server-side systems using Python, FastAPI and Flask. From RESTful API design to microservices, I build backends that scale with your product.',
     features: ['REST API Design', 'FastAPI / Flask', 'Authentication & JWT', 'Rate Limiting'],
-    color: '#f97316',
-    glowColor: 'rgba(249,115,22,0.12)',
+    color: 'var(--violet)',
   },
   {
     icon: Database,
@@ -19,8 +18,7 @@ const services = [
     description:
       'Structuring and optimizing both SQL and NoSQL databases — PostgreSQL via Neon DB, MongoDB, and SQLite — for efficient querying, ACID compliance and real-time sync.',
     features: ['Schema Design', 'MongoDB & SQL', 'Neon DB (Serverless)', 'Query Optimization'],
-    color: '#6366f1',
-    glowColor: 'rgba(99,102,241,0.12)',
+    color: 'var(--accent)',
   },
   {
     icon: BrainCircuit,
@@ -29,8 +27,7 @@ const services = [
     description:
       'End-to-end data science solutions — EDA, feature engineering, model training, and deployment. Specializing in time-series forecasting and predictive analytics.',
     features: ['Pandas & NumPy', 'Scikit-learn', 'Data Visualization', 'Forecasting Models'],
-    color: '#a78bfa',
-    glowColor: 'rgba(167,139,250,0.12)',
+    color: 'var(--violet)',
   },
   {
     icon: Code2,
@@ -39,8 +36,7 @@ const services = [
     description:
       'Building complete web applications from backend to frontend. React for dynamic UIs combined with Python backends — all deployed and production-ready.',
     features: ['React / TypeScript', 'Python Backend', 'Vercel Deployment', 'REST Integration'],
-    color: '#38bdf8',
-    glowColor: 'rgba(56,189,248,0.12)',
+    color: 'var(--accent)',
   },
   {
     icon: ShieldCheck,
@@ -49,8 +45,7 @@ const services = [
     description:
       'Integrating third-party APIs, building data pipelines, and ensuring secure, efficient data flows between services, databases, and frontends.',
     features: ['3rd-Party APIs', 'Webhooks', 'Data Pipelines', 'Authentication'],
-    color: '#10b981',
-    glowColor: 'rgba(16,185,129,0.12)',
+    color: 'var(--slate)',
   },
   {
     icon: Rocket,
@@ -59,8 +54,7 @@ const services = [
     description:
       'Packaging machine learning models into production-ready APIs. FastAPI-powered inference endpoints, model versioning, and real-time prediction serving.',
     features: ['Model Packaging', 'FastAPI Serving', 'Prediction Endpoints', 'Performance Tuning'],
-    color: '#fbbf24',
-    glowColor: 'rgba(251,191,36,0.12)',
+    color: 'var(--violet)',
   },
 ];
 
@@ -68,15 +62,8 @@ const Services = () => {
   return (
     <section id="services" className="py-28 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px"
-        style={{ background: 'linear-gradient(to right, transparent, rgba(99,102,241,0.4), rgba(249,115,22,0.3), transparent)' }}
+        style={{ background: 'linear-gradient(to right, transparent, var(--accent-dim), transparent)' }}
       />
-      <div className="absolute top-1/3 left-0 w-80 h-80 rounded-full blur-[100px] pointer-events-none"
-        style={{ background: 'rgba(249,115,22,0.04)' }}
-      />
-      <div className="absolute bottom-1/4 right-0 w-80 h-80 rounded-full blur-[100px] pointer-events-none"
-        style={{ background: 'rgba(99,102,241,0.04)' }}
-      />
-
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
         {/* Header */}
@@ -89,7 +76,7 @@ const Services = () => {
         >
           <div className="section-label justify-center mb-3">What I Do</div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            My <span className="glow-text">Services</span>
+            My <span style={{ color: 'var(--accent)' }}>Services</span>
           </h2>
           <p className="max-w-xl mx-auto" style={{ color: '#71717a' }}>
             From data pipelines to deployed APIs — I build reliable, performant solutions end-to-end.
@@ -108,23 +95,24 @@ const Services = () => {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="glass-panel service-card glass-panel-hover p-7 flex flex-col"
+                className="p-7 flex flex-col rounded-2xl service-card"
+                style={{ 
+                  background: 'var(--card-bg)', 
+                  border: '1px solid var(--border)',
+                  backdropFilter: 'blur(16px)',
+                  WebkitBackdropFilter: 'blur(16px)',
+                  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                }}
               >
                 {/* Icon */}
                 <div
                   className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 relative overflow-hidden"
                   style={{
-                    background: `${service.color}16`,
-                    border: `1px solid ${service.color}28`,
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid var(--border)',
                   }}
                 >
                   <Icon size={26} style={{ color: service.color }} />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background: `radial-gradient(circle at center, ${service.color}20, transparent 70%)`,
-                    }}
-                  />
                 </div>
 
                 {/* Title & tagline */}

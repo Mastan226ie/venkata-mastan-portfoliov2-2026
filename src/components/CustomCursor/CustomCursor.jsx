@@ -18,17 +18,23 @@ export default function CustomCursor() {
     const loop = () => {
       rx += (mx - rx) * 0.14;
       ry += (my - ry) * 0.14;
-      dot.style.transform  = `translate(${mx - 4}px, ${my - 4}px)`;
-      ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+      dot.style.transform  = `translate3d(${mx}px, ${my}px, 0)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       animId = requestAnimationFrame(loop);
     };
     loop();
 
-    const addHover    = () => ring.classList.add('hover');
-    const removeHover = () => ring.classList.remove('hover');
+    const addHover = () => {
+      ring.classList.add('hover');
+      dot.classList.add('hover');
+    };
+    const removeHover = () => {
+      ring.classList.remove('hover');
+      dot.classList.remove('hover');
+    };
 
     const observe = () => {
-      document.querySelectorAll('a, button, [data-cursor], input, textarea, label').forEach(el => {
+      document.querySelectorAll('a, button, [data-cursor], input, textarea, label, [role="button"]').forEach(el => {
         el.addEventListener('mouseenter', addHover);
         el.addEventListener('mouseleave', removeHover);
       });

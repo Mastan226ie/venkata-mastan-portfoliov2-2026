@@ -76,9 +76,9 @@ const CATEGORIES = ['All', 'Data Science', 'Backend', 'Web App'];
 
 // New Digital Forge category colors
 const categoryColors = {
-  'Data Science': { bg: 'rgba(99,102,241,0.1)',  border: 'rgba(99,102,241,0.3)',  text: '#818cf8' },
-  'Backend':      { bg: 'rgba(249,115,22,0.1)',  border: 'rgba(249,115,22,0.3)',  text: '#f97316' },
-  'Web App':      { bg: 'rgba(16,185,129,0.1)',  border: 'rgba(16,185,129,0.3)',  text: '#34d399' },
+  'Data Science': { bg: 'var(--accent-soft)',  border: 'var(--accent-dim)',  text: 'var(--accent)' },
+  'Backend':      { bg: 'var(--violet-dim)',   border: 'rgba(192, 132, 252, 0.3)', text: 'var(--violet)' },
+  'Web App':      { bg: 'rgba(255, 255, 255, 0.05)',  border: 'var(--border)',  text: 'var(--slate)' },
 };
 
 const Projects = () => {
@@ -92,7 +92,7 @@ const Projects = () => {
     <section id="projects" className="py-28 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'rgba(0,0,0,0.2)' }} />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px"
-        style={{ background: 'linear-gradient(to right, transparent, rgba(249,115,22,0.35), rgba(16,185,129,0.3), transparent)' }}
+        style={{ background: 'linear-gradient(to right, transparent, var(--accent-dim), transparent)' }}
       />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -107,7 +107,7 @@ const Projects = () => {
         >
           <div className="section-label justify-center mb-3">Portfolio</div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            My <span className="glow-text">Projects</span>
+            My <span style={{ color: 'var(--accent)' }}>Projects</span>
           </h2>
           <p className="max-w-xl mx-auto mb-10" style={{ color: '#71717a' }}>
             Real-world projects from my GitHub — spanning data science, backend systems, and web applications.
@@ -125,10 +125,9 @@ const Projects = () => {
                 style={
                   activeCategory === cat
                     ? {
-                        background: 'rgba(249,115,22,0.14)',
-                        borderColor: 'var(--amber)',
-                        color: 'var(--amber)',
-                        boxShadow: '0 0 20px rgba(249,115,22,0.18)',
+                        background: 'var(--accent-soft)',
+                        borderColor: 'var(--accent)',
+                        color: 'var(--accent)',
                       }
                     : {
                         background: 'transparent',
@@ -156,9 +155,15 @@ const Projects = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4, delay: index * 0.07 }}
-                  className="glass-panel project-card flex flex-col h-full"
+                  className="project-card flex flex-col h-full rounded-2xl overflow-hidden relative"
+                  style={{ 
+                    background: 'var(--card-bg)', 
+                    border: '1px solid var(--border)',
+                    backdropFilter: 'blur(16px)',
+                    WebkitBackdropFilter: 'blur(16px)',
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                  }}
                 >
-                  <div className="card-shine" />
 
                   <div className="p-6 flex flex-col flex-grow">
                     {/* Header row */}
@@ -202,9 +207,9 @@ const Projects = () => {
                         className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg border text-sm font-medium transition-all"
                         style={{ borderColor: 'rgba(255,255,255,0.1)', color: '#a1a1aa' }}
                         onMouseEnter={e => {
-                          e.currentTarget.style.background = 'rgba(249,115,22,0.08)';
-                          e.currentTarget.style.borderColor = 'var(--amber)';
-                          e.currentTarget.style.color = 'var(--amber)';
+                          e.currentTarget.style.background = 'var(--accent-soft)';
+                          e.currentTarget.style.borderColor = 'var(--accent)';
+                          e.currentTarget.style.color = 'var(--accent)';
                         }}
                         onMouseLeave={e => {
                           e.currentTarget.style.background = 'transparent';
@@ -222,17 +227,15 @@ const Projects = () => {
                           rel="noopener noreferrer"
                           className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg border text-sm font-medium transition-all"
                           style={{
-                            background: 'rgba(16,185,129,0.08)',
-                            borderColor: 'rgba(16,185,129,0.3)',
-                            color: 'var(--emerald)',
+                            background: 'var(--violet-dim)',
+                            borderColor: 'var(--violet)',
+                            color: 'var(--violet)',
                           }}
                           onMouseEnter={e => {
-                            e.currentTarget.style.background = 'rgba(16,185,129,0.16)';
-                            e.currentTarget.style.boxShadow = '0 0 20px rgba(16,185,129,0.2)';
+                            e.currentTarget.style.background = 'rgba(192, 132, 252, 0.25)';
                           }}
                           onMouseLeave={e => {
-                            e.currentTarget.style.background = 'rgba(16,185,129,0.08)';
-                            e.currentTarget.style.boxShadow = 'none';
+                            e.currentTarget.style.background = 'var(--violet-dim)';
                           }}
                         >
                           <ExternalLink size={14} />

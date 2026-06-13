@@ -60,7 +60,7 @@ const Navbar = () => {
             ? 'py-3 glass-panel rounded-none border-t-0 border-l-0 border-r-0 border-b'
             : 'py-5 bg-transparent'
           }`}
-        style={scrolled ? { borderBottomColor: 'rgba(249,115,22,0.1)' } : {}}
+        style={scrolled ? { borderBottomColor: 'var(--border)' } : {}}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
           {/* Logo */}
@@ -70,7 +70,7 @@ const Navbar = () => {
             className="flex items-center"
           >
             <span className="font-bold text-2xl tracking-wide" style={{ color: '#fafafa', fontFamily: 'Inter, sans-serif' }}>
-              mastan<span style={{ color: 'var(--amber)' }}>.</span>
+              mastan<span style={{ color: 'var(--accent)' }}>.</span>
             </span>
           </a>
 
@@ -82,11 +82,11 @@ const Navbar = () => {
                 href={item.href}
                 onClick={(e) => { e.preventDefault(); handleNavClick(item.href); }}
                 className={`nav-link text-sm font-medium transition-colors ${active === item.href.replace('#', '') ? 'active' : ''}`}
-                style={active === item.href.replace('#', '') ? { color: 'var(--amber)' } : { color: '#a1a1aa' }}
-                onMouseEnter={e => e.target.style.color = 'var(--amber)'}
+                style={active === item.href.replace('#', '') ? { color: 'var(--accent)' } : { color: '#71717a' }}
+                onMouseEnter={e => e.target.style.color = 'var(--accent)'}
                 onMouseLeave={e => {
                   if (active !== item.href.replace('#', '')) {
-                    e.target.style.color = '#a1a1aa';
+                    e.target.style.color = '#71717a';
                   }
                 }}
               >
@@ -100,10 +100,10 @@ const Navbar = () => {
           {/* Mobile Toggle */}
           <button
             className="md:hidden transition-colors"
-            style={{ color: '#a1a1aa' }}
+            style={{ color: '#71717a' }}
             onClick={() => setMobileOpen(!mobileOpen)}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--amber)'}
-            onMouseLeave={e => e.currentTarget.style.color = '#a1a1aa'}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
+            onMouseLeave={e => e.currentTarget.style.color = '#71717a'}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -127,9 +127,9 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07 }}
                 onClick={(e) => { e.preventDefault(); handleNavClick(item.href); }}
-                className="font-orbitron text-2xl font-bold tracking-widest transition-colors"
+                className="text-2xl font-bold tracking-widest transition-colors font-mono-custom"
                 style={{ color: '#fafafa' }}
-                onMouseEnter={e => e.target.style.color = 'var(--amber)'}
+                onMouseEnter={e => e.target.style.color = 'var(--accent)'}
                 onMouseLeave={e => e.target.style.color = '#fafafa'}
               >
                 {item.label}

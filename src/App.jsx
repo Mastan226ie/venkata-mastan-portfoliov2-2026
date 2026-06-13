@@ -31,24 +31,53 @@ function App() {
       {/* Canvas particle background */}
       <ParticlesCanvas />
 
-      {/* Global ambient background orbs */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        {/* Amber glow — top left */}
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full blur-[160px]"
-          style={{ background: 'rgba(249,115,22,0.05)' }} />
-        {/* Emerald glow — mid right */}
-        <div className="absolute top-1/3 right-0 w-[400px] h-[400px] rounded-full blur-[160px]"
-          style={{ background: 'rgba(16,185,129,0.04)' }} />
-        {/* Indigo glow — bottom left */}
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full blur-[160px]"
-          style={{ background: 'rgba(99,102,241,0.04)' }} />
-
-        {/* Dot grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.12]"
+      {/* Global background effects */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        {/* Ambient Glow Orb 1 */}
+        <div 
+          className="absolute rounded-full filter blur-[130px] opacity-[0.09]"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(249,115,22,0.35) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
+            top: '10%',
+            left: '5%',
+            width: '50vw',
+            height: '50vw',
+            background: 'radial-gradient(circle, var(--accent) 0%, transparent 70%)',
+            animation: 'float-glow-1 25s ease-in-out infinite alternate',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Ambient Glow Orb 2 (Middle Section) */}
+        <div 
+          className="absolute rounded-full filter blur-[150px] opacity-[0.07]"
+          style={{
+            top: '45%',
+            right: '5%',
+            width: '45vw',
+            height: '45vw',
+            background: 'radial-gradient(circle, var(--slate) 0%, transparent 70%)',
+            animation: 'float-glow-1 28s ease-in-out infinite alternate-reverse',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Ambient Glow Orb 3 */}
+        <div 
+          className="absolute rounded-full filter blur-[140px] opacity-[0.08]"
+          style={{
+            bottom: '10%',
+            left: '10%',
+            width: '55vw',
+            height: '55vw',
+            background: 'radial-gradient(circle, var(--slate) 0%, transparent 75%)',
+            animation: 'float-glow-2 30s ease-in-out infinite alternate',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Very subtle slate dot grid pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.015]"
+          style={{
+            backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
           }}
         />
       </div>
