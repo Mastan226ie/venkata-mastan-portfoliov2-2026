@@ -283,7 +283,7 @@ const About = () => {
                     title={skill.name}
                   >
                     {skill.icon}
-                    <span className="text-xs font-medium text-zinc-400 tracking-wider whitespace-nowrap transition-colors duration-300 hover:text-amber-500">{skill.name}</span>
+                    <span className="text-xs font-medium text-zinc-400 tracking-wider whitespace-nowrap transition-colors duration-300 hover:text-[var(--accent)]">{skill.name}</span>
                   </div>
                 ))}
               </div>

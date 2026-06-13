@@ -550,12 +550,12 @@ const Contact = () => {
                 <label htmlFor="name" className="text-[10px] font-mono-custom tracking-widest font-semibold"
                   style={{ color: '#71717a' }}>YOUR NAME</label>
                 <div className="relative">
-                  <User size={14} className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#52525b' }} />
+                  <User className="form-input-icon" />
                   <input
                     id="name" name="name" type="text" required
                     value={formData.name} onChange={handleChange}
                     placeholder="John Doe"
-                    className="form-input pl-10"
+                    className="form-input"
                   />
                 </div>
               </div>
@@ -565,12 +565,12 @@ const Contact = () => {
                 <label htmlFor="email" className="text-[10px] font-mono-custom tracking-widest font-semibold"
                   style={{ color: '#71717a' }}>YOUR EMAIL</label>
                 <div className="relative">
-                  <AtSign size={14} className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#52525b' }} />
+                  <AtSign className="form-input-icon" />
                   <input
                     id="email" name="email" type="email" required
                     value={formData.email} onChange={handleChange}
                     placeholder="john@example.com"
-                    className="form-input pl-10"
+                    className="form-input"
                   />
                 </div>
               </div>
@@ -580,12 +580,12 @@ const Contact = () => {
                 <label htmlFor="subject" className="text-[10px] font-mono-custom tracking-widest font-semibold"
                   style={{ color: '#71717a' }}>SUBJECT</label>
                 <div className="relative">
-                  <Tag size={14} className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: '#52525b' }} />
+                  <Tag className="form-input-icon" />
                   <input
                     id="subject" name="subject" type="text" required
                     value={formData.subject} onChange={handleChange}
                     placeholder="Project Inquiry"
-                    className="form-input pl-10"
+                    className="form-input"
                   />
                 </div>
               </div>
@@ -595,12 +595,12 @@ const Contact = () => {
                 <label htmlFor="message" className="text-[10px] font-mono-custom tracking-widest font-semibold"
                   style={{ color: '#71717a' }}>MESSAGE</label>
                 <div className="relative">
-                  <MessageSquare size={14} className="absolute left-4 top-4 pointer-events-none" style={{ color: '#52525b' }} />
+                  <MessageSquare className="form-textarea-icon" />
                   <textarea
                     id="message" name="message" rows="5" required
                     value={formData.message} onChange={handleChange}
                     placeholder="Tell me about your project..."
-                    className="form-input pl-10 resize-none"
+                    className="form-input resize-none"
                   />
                 </div>
               </div>

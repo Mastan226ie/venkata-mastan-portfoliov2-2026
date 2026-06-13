@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 
-// Amber RGB for the "Digital Forge" palette
-const AMBER = '249, 115, 22';
-const EMERALD = '16, 185, 129';
+// Espresso & Sandstone palette RGB tokens
+const SANDSTONE = '235, 220, 197';
+const BRASS = '184, 151, 109';
 
 export default function ParticlesCanvas() {
   const canvasRef = useRef(null);
@@ -30,8 +30,8 @@ export default function ParticlesCanvas() {
         this.vx = (Math.random() - 0.5) * 0.28;
         this.vy = (Math.random() - 0.5) * 0.28;
         this.a  = Math.random() * 0.45 + 0.08;
-        // Alternate between amber and emerald particles
-        this.color = Math.random() > 0.65 ? EMERALD : AMBER;
+        // Alternate between sandstone and brass particles
+        this.color = Math.random() > 0.65 ? BRASS : SANDSTONE;
       }
       draw() {
         ctx.beginPath();
@@ -64,7 +64,7 @@ export default function ParticlesCanvas() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(${AMBER},${alpha})`;
+            ctx.strokeStyle = `rgba(${SANDSTONE},${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

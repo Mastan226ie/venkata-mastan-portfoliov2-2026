@@ -1,5 +1,5 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { Mail, Code2, Heart } from 'lucide-react';
+import { Mail, Code2, Coffee } from 'lucide-react';
 
 const navItems = [
   { label: 'Home',     href: '#home' },
@@ -94,9 +94,9 @@ export default function Footer() {
           {/* Bottom row — copyright + socials */}
           <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-4">
             <p className="text-xs flex items-center gap-1.5" style={{ color: '#52525b' }}>
-              © {new Date().getFullYear()} Crafted with
-              <Heart size={10} className="fill-current" style={{ color: 'var(--accent)' }} />
-              by Venkata Mastan
+              © {new Date().getFullYear()} • Coded in Espresso
+              <Coffee size={11} style={{ color: 'var(--accent)' }} />
+              & Styled in Sandstone by Venkata Mastan Mudigonda
             </p>
 
             {/* Social icons */}

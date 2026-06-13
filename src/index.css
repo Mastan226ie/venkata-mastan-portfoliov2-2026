@@ -167,7 +167,7 @@ h6 {
 }
 
 .gradient-text, .grad {
-  background: linear-gradient(90deg, #f9f6ee, var(--accent), #f9f6ee);
+  background: linear-gradient(90deg, var(--accent), var(--slate), #ffffff, var(--slate), var(--accent));
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

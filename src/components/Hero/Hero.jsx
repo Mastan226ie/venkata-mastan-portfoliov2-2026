@@ -216,7 +216,7 @@ const Hero = () => {
               className="text-2xl md:text-3xl font-semibold mb-6 h-10"
               style={{ color: '#e2e8f0' }}
             >
-              I build <TypeWriter roles={['clean REST APIs.', 'scalable backends.', 'AI-driven systems.', 'robust architectures.','data pipelines.','ml architectures.']} />
+              I build <TypeWriter roles={['scalable backends.', 'clean REST APIs.','AI-driven systems.', 'robust architectures.','Data pipelines.','ML architectures.']} />
             </motion.div>
 
             {/* Bio */}
