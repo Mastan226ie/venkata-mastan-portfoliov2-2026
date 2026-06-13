@@ -93,9 +93,9 @@ export default function Footer() {
 
           {/* Bottom row — copyright + socials */}
           <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-4">
-            <p className="text-xs flex items-center gap-1.5" style={{ color: '#52525b' }}>
-              © {new Date().getFullYear()} • Coded in Espresso
-              <Coffee size={11} style={{ color: 'var(--accent)' }} />
+            <p className="text-xs text-center sm:text-left leading-relaxed" style={{ color: '#52525b' }}>
+              © {new Date().getFullYear()} • Coded in Espresso{' '}
+              <Coffee size={11} className="inline-block align-middle mx-0.5" style={{ color: 'var(--accent)', display: 'inline' }} />{' '}
               & Styled in Sandstone by Venkata Mastan Mudigonda
             </p>
 
